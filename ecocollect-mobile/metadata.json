@@ -1,0 +1,6 @@
+{
+  "name": "ONEC WasteOps",
+  "description": "Portail de coordination opérationnelle, d'affectation et de suivi des collectes entre la Mairie/NOVA et les entreprises de collecte.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

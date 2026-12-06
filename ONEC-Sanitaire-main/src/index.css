@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --color-eco-green: #ef4444;
+  --color-eco-dark: #991b1b;
+  --color-eco-light: #fef2f2;
+  --color-eco-gray: #f9fafb;
+  --color-text-main: #0f172a;
+  --color-text-muted: #64748b;
+  --color-brand-red: #ef4444;
+  --color-brand-red-dark: #991b1b;
+}
+
+

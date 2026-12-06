@@ -1,0 +1,9 @@
+{
+  "name": "EcoTri Communautaire App",
+  "description": "Une application communautaire pour s'inscrire, se geolocaliser, signaler et valoriser les dechets a Bukavu.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

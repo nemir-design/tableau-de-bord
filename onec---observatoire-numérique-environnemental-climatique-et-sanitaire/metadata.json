@@ -1,0 +1,6 @@
+{
+  "name": "NOVA - Observatoire Numérique Déchets, Environnement & Santé",
+  "description": "NOVA est un observatoire numérique territorial pour Bukavu (RDC), doté d'un Registre Officiel de la Ville pour le recensement exhaustif des ménages et entreprises, de la traçabilité des déchets et de la salubrité, de la surveillance environnementale du Lac Kivu, de la santé publique et de l'aide à la décision municipale.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

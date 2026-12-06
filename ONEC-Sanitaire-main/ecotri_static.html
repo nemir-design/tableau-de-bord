@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoTri Communautaire Bukavu</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            eco: {
+              green: '#10b981',
+              dark: '#064e3b',
+              light: '#ecfdf5',
+              gray: '#f9fafb',
+            },
+            text: {
+              main: '#1f2937',
+              muted: '#6b7280',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Space Grotesk', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Premium custom scrollbar and animations */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 10px;
+    }
+    .fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .truck-move {
+      animation: truckDrive 8s linear infinite;
+    }
+    @keyframes truckDrive {
+      0% { left: -10%; }
+      100% { left: 110%; }
+    }
+    /* Notch styling for bottom nav */
+    .nav-notch-path {
+      fill: #ffffff;
+      filter: drop-shadow(0 -4px 6px rgba(0,0,0,0.03));
+    }
+  </style>
+</head>
+<body class="h-full bg-slate-50 text-text-main font-sans selection:bg-eco-light selection:text-eco-dark antialiased">
+
+  <!-- Core App Shell Container -->
+  <div class="max-w-md mx-auto min-h-screen bg-slate-50 flex flex-col relative shadow-2xl border-x border-slate-100 overflow-x-hidden">
+    
+    <!-- Toast Notification System -->
+    <div id="app-toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-80 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center space-x-3 text-xs font-semibold transform -translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+      <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+      <span id="toast-text" class="flex-1">Notification</span>
+    </div>
+
+    <!-- OTP SMS Notification Info -->
+    <div id="sms-simulator" class="hidden"></div>
+
+    <!-- MAIN APP SCREEN WRAPPERS (Dynamically shown/hidden) -->
+    
+    <!-- 1. ONBOARDING VIEW -->
+    <section id="view-onboarding" class="flex-1 flex flex-col justify-between p-6 md:p-8 bg-gradient-to-b from-eco-light/50 to-white text-center fade-in">
+      <div class="w-full flex justify-end">
+        <span class="text-[10px] font-bold px-3 py-1.5 bg-eco-light text-eco-dark rounded-full border border-emerald-500/15 uppercase tracking-wider">
+          Bukavu Propre
+        </span>
+      </div>
+
+      <div class="flex-1 flex flex-col items-center justify-center max-w-sm mx-auto my-8 space-y-6">
+        <img src="/ecotri_logo.jpg" alt="EcoTri Logo" class="w-24 h-24 rounded-3xl object-contain shadow-lg border border-emerald-500/20 bg-[#1b6b3e]">
+        <div class="space-y-3">
+          <h2 class="text-2xl font-black text-eco-dark tracking-tight leading-tight">
+            Bienvenue sur EcoTri Communautaire App
+          </h2>
+          <p class="text-text-muted text-xs leading-relaxed">
+            Rejoignez la communauté engagée pour un avenir plus vert pour la ville de Bukavu. Triez, signalez et valorisez vos déchets ensemble.
+          </p>
+        </div>
+
+        <div class="inline-flex items-center bg-white py-1.5 px-3.5 rounded-full border border-emerald-100 space-x-2 text-[11px] font-semibold text-text-main shadow-xs">
+          <div class="flex -space-x-1.5">
+            <div class="w-6 h-6 rounded-full bg-slate-200 border border-white overflow-hidden shrink-0"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&q=80&w=80&h=80" alt="" class="object-cover w-full h-full"></div>
+            <div class="w-6 h-6 rounded-full bg-slate-300 border border-white overflow-hidden shrink-0"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=80&h=80" alt="" class="object-cover w-full h-full"></div>
+            <span class="w-6 h-6 rounded-full bg-emerald-600 text-[8px] text-white font-bold flex items-center justify-center shrink-0 border border-white">+2k</span>
+          </div>
+          <span class="text-text-muted">Citoyens actifs à Bukavu</span>
+        </div>
+      </div>
+
+      <div class="space-y-4 max-w-sm mx-auto w-full">
+        <button onclick="goToAiguillage()" class="w-full bg-eco-dark hover:bg-emerald-700 text-white py-3.5 rounded-2xl font-bold flex items-center justify-center space-x-2 transition-all shadow-md active:scale-98">
+          <span>Commencer l'inscription</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+        <p class="text-[10px] text-text-muted">
+          En continuant, vous acceptez nos <span class="text-eco-green font-bold hover:underline cursor-pointer">Conditions d'utilisation</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. AIGUILLAGE VIEW (Role Selector) -->
+    <section id="view-aiguillage" class="hidden flex-1 flex flex-col justify-between p-6 bg-slate-50 fade-in">
+      <div>
+        <div class="flex items-center justify-between mb-6">
+          <button onclick="goToOnboarding()" class="p-2 hover:bg-white rounded-full transition text-text-muted flex items-center text-xs font-semibold">
+            <i data-lucide="arrow-left" class="w-4 h-4 mr-1"></i> Retour
+          </button>
+          <span class="text-[10px] font-bold text-text-muted font-mono bg-white px-2 py-1 rounded-md border border-slate-200">Étape 1 sur 3</span>
+        </div>
+
+        <div class="text-center mb-6">
+          <h2 class="text-xl font-black text-eco-dark tracking-tight">Qui êtes-vous ?</h2>
+          <p class="text-text-muted text-xs mt-1.5">Sélectionnez votre profil d'éco-citoyen pour accéder au formulaire adapté.</p>
+        </div>
+
+        <div class="space-y-3.5" id="roles-container">
+          <!-- Rendered dynamically via JS for token savings -->
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <button id="btn-next-role" onclick="goToForm()" disabled class="w-full py-3.5 rounded-2xl font-bold flex items-center justify-center space-x-2 bg-slate-200 text-slate-400 cursor-not-allowed transition-all">
+          <span>Continuer l'inscription</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. INSCRIPTION FORM VIEW -->
+    <section id="view-form" class="hidden flex-1 flex flex-col bg-slate-50 fade-in">
+      <div class="bg-white border-b border-slate-200/60 p-4 sticky top-0 z-20 flex items-center justify-between">
+        <button onclick="goToAiguillage()" class="p-1.5 hover:bg-slate-100 rounded-full text-text-muted flex items-center text-xs font-bold transition">
+          <i data-lucide="arrow-left" class="w-4.5 h-4.5 mr-1"></i>Retour
+        </button>
+        <span id="form-title" class="font-black text-eco-dark text-sm tracking-tight">Configuration Profil</span>
+        <span class="text-[10px] font-bold text-text-muted font-mono bg-slate-50 px-2 py-1 rounded border border-slate-200">2 sur 3</span>
+      </div>
+
+      <form id="profile-registration-form" onsubmit="handleFormSubmit(event)" class="flex-1 p-5 space-y-4">
+        <!-- Error Banner -->
+        <div id="form-error" class="hidden bg-red-50 border border-red-200 text-red-600 p-3 rounded-xl text-xs font-medium flex items-center space-x-2">
+          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+          <span id="form-error-text">Erreur</span>
+        </div>
+
+        <!-- Phone & Address details -->
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/60 space-y-3.5 shadow-xs">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-text-muted border-b pb-1.5">Contact & Adresse</h3>
+          
+          <div class="space-y-1">
+            <label class="text-[11px] font-bold text-text-main uppercase tracking-wide">Numéro de Téléphone *</label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">+243</span>
+              <input type="tel" id="reg-phone" placeholder="994 567 890" required class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-14 pr-3 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label class="text-[11px] font-bold text-text-main uppercase tracking-wide">Commune *</label>
+              <select id="reg-commune" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500/20">
+                <option value="Ibanda">Ibanda</option>
+                <option value="Kadutu">Kadutu</option>
+                <option value="Bagira">Bagira</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[11px] font-bold text-text-main uppercase tracking-wide">Quartier *</label>
+              <input type="text" id="reg-quartier" placeholder="Nyalukemba" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500/20">
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-[11px] font-bold text-text-main uppercase tracking-wide">Avenue / Rue & N° *</label>
+            <input type="text" id="reg-avenue" placeholder="Avenue Lumumba, n° 12" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500/20">
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-[11px] font-bold text-text-main uppercase tracking-wide">Point de Repère</label>
+            <input type="text" id="reg-landmark" placeholder="Ex: En face de la pâtisserie..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500/20">
+          </div>
+        </div>
+
+        <!-- Role Specific Dynamic Form Sections -->
+        <div id="dynamic-form-fields" class="bg-white p-4 rounded-2xl border border-slate-200/60 space-y-3.5 shadow-xs">
+          <!-- Filled dynamically by JS -->
+        </div>
+
+        <!-- Geolocator simulation widget -->
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/60 space-y-3 shadow-xs">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold text-text-main uppercase tracking-wider">Géolocalisation requise *</span>
+            <span id="gps-badge" class="text-[9px] bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-bold uppercase">Non capturé</span>
+          </div>
+          <p class="text-[10px] text-text-muted">Afin de guider au mieux le camion d'EcoCollect, veuillez capturer la position GPS de votre adresse.</p>
+          
+          <button type="button" onclick="triggerFormGeolocate()" class="w-full py-2.5 border border-dashed border-slate-300 rounded-xl flex items-center justify-center space-x-2 text-xs font-bold text-slate-700 hover:bg-slate-50 active:scale-98 transition">
+            <i data-lucide="map-pin" class="w-4 h-4 text-emerald-500"></i>
+            <span id="gps-btn-text">Me géolocaliser</span>
+          </button>
+        </div>
+
+        <button type="submit" class="w-full bg-eco-dark hover:bg-emerald-700 text-white py-3 rounded-xl font-bold flex items-center justify-center space-x-2 transition shadow">
+          <span>Soumettre & valider</span>
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </section>
+
+    <!-- 4. OTP VERIFICATION VIEW -->
+    <section id="view-otp" class="hidden flex-1 flex flex-col items-center justify-center p-6 bg-slate-50 text-center fade-in">
+      <div class="max-w-xs w-full space-y-6">
+        <div class="w-16 h-16 bg-eco-light text-eco-dark rounded-2xl flex items-center justify-center mx-auto shadow-sm">
+          <i data-lucide="key-round" class="w-8 h-8 text-emerald-500"></i>
+        </div>
+        
+        <div class="space-y-1.5">
+          <h3 class="text-lg font-black text-eco-dark">Validation du compte</h3>
+          <p class="text-[10px] text-text-muted font-bold uppercase tracking-wider">Étape 3 sur 3</p>
+        </div>
+
+        <div class="space-y-2 text-xs text-text-muted">
+          <p class="font-semibold text-text-main">Un code de validation unique a été envoyé au contact fourni.</p>
+          <p>Veuillez introduire le code à 4 chiffres ci-dessous pour confirmer votre inscription.</p>
+        </div>
+
+        <!-- 4 digits inputs -->
+        <div class="flex justify-center space-x-3 my-4">
+          <input type="text" maxlength="1" oninput="shiftOtpFocus(this, 1)" id="otp-1" class="w-12 h-12 bg-white text-center text-lg font-black border-2 border-slate-200 rounded-xl focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/10">
+          <input type="text" maxlength="1" oninput="shiftOtpFocus(this, 2)" id="otp-2" class="w-12 h-12 bg-white text-center text-lg font-black border-2 border-slate-200 rounded-xl focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/10">
+          <input type="text" maxlength="1" oninput="shiftOtpFocus(this, 3)" id="otp-3" class="w-12 h-12 bg-white text-center text-lg font-black border-2 border-slate-200 rounded-xl focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/10">
+          <input type="text" maxlength="1" oninput="shiftOtpFocus(this, 0)" id="otp-4" class="w-12 h-12 bg-white text-center text-lg font-black border-2 border-slate-200 rounded-xl focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/10">
+        </div>
+
+        <div id="otp-error" class="hidden text-red-600 text-xs font-semibold">Code incorrect. Veuillez réessayer.</div>
+
+        <!-- Timer -->
+        <div class="text-[11px] text-text-muted font-mono bg-white px-3.5 py-1.5 rounded-full border border-slate-200/60 inline-block mx-auto">
+          Temps restant : <span id="otp-timer" class="font-bold text-text-main">10:00</span>
+        </div>
+
+        <div class="pt-2 space-y-3">
+          <button onclick="verifyOtpCode()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-bold flex items-center justify-center space-x-2 transition">
+            <span>Confirmer le code</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+          
+          <button onclick="resendOtpCode()" class="text-xs font-bold text-emerald-600 hover:underline flex items-center justify-center mx-auto space-x-1">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>Renvoyer le code</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MAIN DASHBOARD VIEW -->
+    <section id="view-dashboard" class="hidden flex-1 flex flex-col bg-slate-50 relative pb-24">
+      <!-- Top header bar -->
+      <header class="bg-white border-b border-slate-200/60 px-4 py-3 sticky top-0 z-30 flex items-center justify-between shadow-xs">
+        <div class="flex items-center space-x-2.5">
+          <img src="/ecotri_logo.jpg" alt="EcoTri Logo" class="w-8 h-8 rounded-lg object-cover border border-emerald-500/20">
+          <div>
+            <span class="font-black text-xs text-eco-dark block leading-none">EcoTri Bukavu</span>
+            <span id="header-user-badge" class="text-[9px] font-bold text-text-muted">Ménage</span>
+          </div>
+        </div>
+
+        <!-- Right actions -->
+        <div class="flex items-center space-x-2.5">
+          <!-- Language Toggle Switcher -->
+          <button onclick="toggleAppLanguage()" id="lang-toggle-btn" class="text-[10px] font-bold bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg px-2 py-1 text-slate-700 flex items-center space-x-1 transition duration-200">
+            <i data-lucide="languages" class="w-3.5 h-3.5 text-slate-500"></i>
+            <span id="lang-label">FR</span>
+          </button>
+
+          <!-- Notifications alert toggle -->
+          <button onclick="switchToTab('messages')" class="relative p-1.5 rounded-full hover:bg-slate-100 transition text-slate-700 shrink-0">
+            <i data-lucide="bell" class="w-4.5 h-4.5"></i>
+            <span id="bell-dot" class="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-red-500 rounded-full animate-ping"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Active tab contents area -->
+      <main id="dashboard-content" class="flex-1 p-4 fade-in">
+        <!-- Content gets rendered here dynamically depending on activeTab -->
+      </main>
+
+      <!-- EXQUISITE FLUID NOTCHED BOTTOM BAR -->
+      <div class="absolute bottom-0 inset-x-0 h-22 pointer-events-none z-40">
+        <!-- The Notched SVG Vector Canvas -->
+        <div class="absolute inset-x-0 bottom-0">
+          <svg viewBox="0 0 448 84" class="w-full h-auto nav-notch-path">
+            <path d="M 0 24 C 0 10.7, 10.7 0, 24 0 L 168 0 C 188 0, 188 36, 224 36 C 260 36, 260 0, 280 0 L 424 0 C 437.3 0, 448 10.7, 448 24 L 448 84 L 0 84 Z" />
+          </svg>
+        </div>
+
+        <!-- Actual bottom bar buttons -->
+        <div class="absolute inset-x-0 bottom-3 top-0 flex items-end pointer-events-auto px-4 z-50">
+          
+          <!-- Left Wing: Accueil & Suivi -->
+          <div class="flex-1 flex justify-around items-center h-16 pr-8">
+            <button onclick="switchToTab('accueil')" id="nav-accueil" class="flex flex-col items-center justify-center space-y-1.5 py-1.5 flex-1 transition text-emerald-600 relative">
+              <i data-lucide="home" class="w-5 h-5 stroke-[2.5]"></i>
+              <span id="lbl-nav-accueil" class="text-[10px] tracking-tight font-black">Accueil</span>
+            </button>
+
+            <button onclick="switchToTab('suivi')" id="nav-suivi" class="flex flex-col items-center justify-center space-y-1.5 py-1.5 flex-1 transition text-slate-400 hover:text-slate-600 relative">
+              <i data-lucide="truck" class="w-5 h-5"></i>
+              <span id="lbl-nav-suivi" class="text-[10px] tracking-tight font-bold">Suivi</span>
+            </button>
+          </div>
+
+          <!-- Floating Center: Signaler -->
+          <div class="absolute left-1/2 -translate-x-1/2 bottom-5 flex flex-col items-center">
+            <button onclick="switchToTab('signaler')" id="nav-signaler" class="w-14 h-14 rounded-full flex items-center justify-center bg-slate-900 hover:bg-emerald-600 hover:scale-105 text-white shadow-xl transition-all border-4 border-white pointer-events-auto">
+              <i data-lucide="alert-circle" class="w-6 h-6"></i>
+            </button>
+            <span id="lbl-nav-signaler" class="text-[9px] font-bold tracking-wider uppercase text-slate-500 mt-1">Signaler</span>
+          </div>
+
+          <!-- Right Wing: Messages & Profil -->
+          <div class="flex-1 flex justify-around items-center h-16 pl-8">
+            <button onclick="switchToTab('messages')" id="nav-messages" class="flex flex-col items-center justify-center space-y-1.5 py-1.5 flex-1 transition text-slate-400 hover:text-slate-600 relative">
+              <i data-lucide="message-square" class="w-5 h-5"></i>
+              <span id="lbl-nav-messages" class="text-[10px] tracking-tight font-bold">Ujumbe</span>
+            </button>
+
+            <button onclick="switchToTab('profil')" id="nav-profil" class="flex flex-col items-center justify-center space-y-1.5 py-1.5 flex-1 transition text-slate-400 hover:text-slate-600 relative">
+              <i data-lucide="user" class="w-5 h-5"></i>
+              <span id="lbl-nav-profil" class="text-[10px] tracking-tight font-bold">Profil</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- CORE JAVASCRIPT FOR MULTI-STAGE FLOW, TRANSLATIONS, AND VIEW INJECTIONS -->
+  <script>
+    // State management
+    let pageState = 'onboarding';
+    let selectedRole = '';
+    let profileData = null;
+    let activeTab = 'accueil';
+    let appLanguage = 'fr'; // 'fr' or 'sw'
+    let otpTimerInterval = null;
+    let otpTimeLeft = 600;
+
+    // Simulated local variables for dashboard
+    let citizenPoints = 480;
+    let householdId = "HH-BVK-2026-X8Y";
+    let reportsCount = 4;
+    let savedWeight = 42.5; // kg
+    let reportPhotoUploaded = null;
+
+    // Mock dictionaries
+    const trans = {
+      fr: {
+        welcome: "Bienvenue sur EcoTri",
+        pretAgir: "Prêt à agir pour votre quartier ?",
+        homeDesc: "Ensemble, transformons Bukavu en une ville plus propre. Signalez les dépôts sauvages et suivez vos collectes en un clic.",
+        pointsBalance: "Points accumulés",
+        savedWeightLbl: "Déchets recyclés",
+        reportsCountLbl: "Signalements",
+        weeklyGoal: "Objectif Communautaire",
+        weeklyGoalDesc: "Progression mensuelle (Objectif 1.2 Tonnes)",
+        shopBtn: "🏆 Boutique de Récompenses",
+        reportShortcut: "🚨 Signaler un dépot sauvage",
+        notifTitle: "Messagerie Citoyenne",
+        notifDesc: "Discutez en direct avec l'administration communale et collecteurs.",
+        placeholderChat: "Posez une question (Ex: 'Salongo', 'Poubelle')",
+        notifEmpty: "Aucune nouvelle alerte pour le moment.",
+        truckStatus: "Ufuatiliaji - Suivi du Camion",
+        truckPartner: "Partenaire Certifié: EcoCollect Bukavu",
+        truckDesc: "EcoCollect Bukavu assure la collecte porte-à-porte, le tri des déchets ménagers et la sensibilisation communautaire.",
+        truckSchedule: "Programme de Collecte",
+        monHistorique: "Mon Historique",
+        mesInformations: "Mes Informations",
+        logout: "Se déconnecter",
+        citoyenVerifie: "CITOYEN RECOMMANDÉ ✔️",
+        carteID: "CARTE D'ÉCO-CITOYEN",
+        idLabel: "ID Unique :",
+        placeLabel: "Commune de collecte :",
+        addressLabel: "Adresse :",
+        repereLabel: "Repère :",
+        activityLabel: "Activité :"
+      },
+      sw: {
+        welcome: "Karibu kwenye EcoTri",
+        pretAgir: "Uko tayari kuchukua hatua kwa ajili ya mtaa wako?",
+        homeDesc: "Pamoja tunafanya Bukavu kuwa mji safi zaidi. Ripoti madampo ya kiholela na ufuatilie uzoaji wa takataka kwa kubofya mara moja.",
+        pointsBalance: "Alama zilizokusanywa",
+        savedWeightLbl: "Takataka zilizorejelezwa",
+        reportsCountLbl: "Ripoti zilizotolewa",
+        weeklyGoal: "Lengo la Jamii",
+        weeklyGoalDesc: "Maendeleo ya mwezi (Lengo Tani 1.2)",
+        shopBtn: "🏆 Duka la Zawadi",
+        reportShortcut: "🚨 Ripoti uchafu barabarani",
+        notifTitle: "Ujumbe wa Raia",
+        notifDesc: "Ongea moja kwa moja na viongozi wa wilaya na wazoaji takataka.",
+        placeholderChat: "Andika ujumbe wako hapa (Mfano: 'Salongo', 'Ndoo')",
+        notifEmpty: "Hakuna taarifa ngeni kwa sasa.",
+        truckStatus: "Ufuatiliaji wa Gari",
+        truckPartner: "Mwenzi Aliyeidhinishwa: EcoCollect Bukavu",
+        truckDesc: "EcoCollect Bukavu inafanya uzoaji wa nyumba kwa nyumba, kuchambua takataka na kutoa mafunzo kwa jamii.",
+        truckSchedule: "Ratiba ya Uzoaji Takataka",
+        monHistorique: "Kumbukumbu Zangu",
+        mesInformations: "Maelezo Yangu",
+        logout: "Toka kwenye akaunti",
+        citoyenVerifie: "RAIA ANAYEPENDEZWA ✔️",
+        carteID: "KITAMBULISHO CHA RAIA SAFI",
+        idLabel: "Nambari ya Kipekee :",
+        placeLabel: "Eneo la uzoaji :",
+        addressLabel: "Anwani :",
+        repereLabel: "Alama :",
+        activityLabel: "Biashara/Kazi :"
+      }
+    };
+
+    // Suppliers list and EcoProducts dataset from ecoProducts.ts
+    const ecoProducts = [
+      { id: 'briquettes', nameFr: 'Briquettes Écologiques', nameSw: 'Boflo za Kiekologia', price: 200, unit: 'kg', img: 'https://images.unsplash.com/photo-1605647540924-852290f6b0d5?auto=format&fit=crop&q=80&w=300', descFr: "Alternative propre au charbon de bois (Makala). Brûle plus longtemps avec 90% de fumée en moins.", descSw: "Mbadala safi wa mkaa wa miti. Zinaungua zaidi na kupunguza moshi kwa asilimia 90." },
+      { id: 'paves', nameFr: 'Pavés Écologiques', nameSw: 'Matofali ya Plastiki', price: 350, unit: 'm²', img: 'https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&q=80&w=300', descFr: "Conçus par fusion thermique de déchets plastiques non biodégradables recyclés. Ultra-durables.", descSw: "Yametengenezwa kwa kuyeyusha taka za plastiki dhabiti zilizorejelezwa. Imara sana." },
+      { id: 'carbokina', nameFr: 'Carbokina Biochar', nameSw: 'Carbokina Biochar', price: 150, unit: 'kg', img: 'https://images.unsplash.com/photo-1542442828-287217bfb87f?auto=format&fit=crop&q=80&w=300', descFr: "Produit à Bukavu par la carbonisation des écorces de quinquina épuisées de Pharmakina.", descSw: "Mkaa bora kabisa unaotokana na kuchomwa kwa magome ya quinquina ya Pharmakina." },
+      { id: 'croutes', nameFr: 'Croûtes de Bois', nameSw: 'Magome ya Mbao', price: 100, unit: 'lot', img: 'https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&q=80&w=300', descFr: "Résidus naturellement séchés pour allumage ultra-rapide. Combustible très économique.", descSw: "Mabaki ya mbao yaliyokaushwa kwa kuwashia majiko kwa haraka na bei nafuu." }
+    ];
+
+    // Simulated Chat Messages
+    let chatMessages = [
+      { id: '1', sender: 'support', senderName: 'EcoCollect Support', text: 'Bonjour ! Comment pouvons-nous vous aider aujourd’hui à Bukavu ?', time: '10:15' }
+    ];
+
+    // Timeline actions history
+    let reportHistory = [
+      { id: 'r1', type: 'report', title: 'Poubelles pleines', details: 'Avenue Lumumba, n° 12', date: 'Hier', status: 'transmis' },
+      { id: 'r2', type: 'passage_ok', title: 'Passage EcoCollect', details: 'Ramassage hebdomadaire complété', date: 'Il y a 3 jours', status: 'resolu' }
+    ];
+
+    // Load session from local storage if available on mount
+    window.addEventListener('DOMContentLoaded', () => {
+      const activeUser = localStorage.getItem('ecoTriUserProfile_static');
+      if (activeUser) {
+        profileData = JSON.parse(activeUser);
+        householdId = profileData.householdId || 'HH-BVK-2026-X8Y';
+        showView('dashboard');
+        switchToTab('accueil');
+      } else {
+        showView('onboarding');
+      }
+      renderRoles();
+      lucide.createIcons();
+    });
+
+    // Helper functions to show and hide screens
+    function showView(viewId) {
+      document.getElementById('view-onboarding').classList.add('hidden');
+      document.getElementById('view-aiguillage').classList.add('hidden');
+      document.getElementById('view-form').classList.add('hidden');
+      document.getElementById('view-otp').classList.add('hidden');
+      document.getElementById('view-dashboard').classList.add('hidden');
+      
+      document.getElementById('view-' + viewId).classList.remove('hidden');
+      pageState = viewId;
+    }
+
+    // Navigation switches
+    function goToOnboarding() { showView('onboarding'); }
+    function goToAiguillage() { showView('aiguillage'); }
+    function goToForm() { 
+      if (!selectedRole) return;
+      document.getElementById('form-title').innerText = selectedRole === 'menage' 
+        ? 'Configuration Foyer' 
+        : selectedRole === 'commerce' ? 'Configuration Commerce' : 'Configuration Entreprise';
+      renderDynamicFormFields();
+      showView('form'); 
+    }
+
+    // Toast triggers
+    function showToast(message) {
+      const toast = document.getElementById('app-toast');
+      document.getElementById('toast-text').innerText = message;
+      toast.classList.remove('-translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.add('-translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3500);
+    }
+
+    // Role options renderer
+    function renderRoles() {
+      const container = document.getElementById('roles-container');
+      const roles = [
+        { id: 'menage', tag: 'Citoyen / Foyer', title: 'Créer un compte ménage', desc: "Rejoignez la communauté EcoTri et commencez à valoriser vos déchets dès aujourd'hui au sein de votre foyer.", icon: "home", borderClass: "border-slate-200 bg-white" },
+        { id: 'commerce', tag: 'Boutique / Resto', title: 'Inscrivez votre commerce', desc: 'Inscrivez votre commerce pour valoriser vos actions éco-responsables et attirer des clients engagés.', icon: "store", borderClass: "border-slate-200 bg-white" },
+        { id: 'organisation', tag: 'Entreprise / Institution', title: 'Inscrivez votre organisation', desc: 'Pour les écoles, administrations et hôpitaux cherchant à coordonner le tri collectif.', icon: "building", borderClass: "border-slate-200 bg-white" }
+      ];
+
+      container.innerHTML = roles.map(r => `
+        <div onclick="selectRole('${r.id}')" id="role-card-${r.id}" class="group cursor-pointer p-4 rounded-2xl border-2 transition-all flex items-start space-x-3.5 relative ${r.borderClass}">
+          <div class="p-2.5 rounded-xl border border-emerald-100 bg-emerald-50 text-emerald-800 shrink-0">
+            <i data-lucide="${r.icon}" class="w-5 h-5"></i>
+          </div>
+          <div class="flex-1 pr-6">
+            <span class="text-[9px] font-black text-text-muted tracking-wider uppercase">${r.tag}</span>
+            <h4 class="font-bold text-text-main text-sm mt-0.5 leading-tight">${r.title}</h4>
+            <p class="text-[11px] text-text-muted mt-1 leading-normal">${r.desc}</p>
+          </div>
+          <div id="check-${r.id}" class="absolute top-4 right-4 w-5 h-5 rounded-full border-2 border-slate-200 flex items-center justify-center">
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function selectRole(roleId) {
+      selectedRole = roleId;
+      document.querySelectorAll('#roles-container > div').forEach(div => {
+        div.classList.remove('border-emerald-500', 'bg-emerald-50/10');
+        div.classList.add('border-slate-200', 'bg-white');
+      });
+      document.querySelectorAll('#roles-container [id^="check-"]').forEach(chk => {
+        chk.innerHTML = '';
+        chk.className = 'absolute top-4 right-4 w-5 h-5 rounded-full border-2 border-slate-200';
+      });
+
+      const activeDiv = document.getElementById(`role-card-${roleId}`);
+      activeDiv.classList.remove('border-slate-200', 'bg-white');
+      activeDiv.classList.add('border-emerald-500', 'bg-emerald-50/10');
+
+      const activeCheck = document.getElementById(`check-${roleId}`);
+      activeCheck.className = 'absolute top-4 right-4 w-5 h-5 rounded-full bg-emerald-500 flex items-center justify-center text-white text-xs font-bold';
+      activeCheck.innerHTML = '✔';
+
+      const btn = document.getElementById('btn-next-role');
+      btn.disabled = false;
+      btn.className = "w-full py-3.5 rounded-2xl font-bold flex items-center justify-center space-x-2 bg-eco-dark hover:bg-emerald-700 text-white cursor-pointer transition-all active:scale-98";
+    }
+
+    // Dynamic Form sections
+    function renderDynamicFormFields() {
+      const container = document.getElementById('dynamic-form-fields');
+      if (selectedRole === 'menage') {
+        container.innerHTML = `
+          <h3 class="text-xs font-bold uppercase tracking-wider text-text-muted border-b pb-1.5">Informations Foyer</h3>
+          <div class="space-y-3">
+            <div class="space-y-1">
+              <label class="text-[11px] font-bold text-text-main uppercase">Nom de la Famille / Foyer *</label>
+              <input type="text" id="field-family" placeholder="Famille Balume" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold">
+            </div>
+            <div class="space-y-1">
+              <label class="text-[11px] font-bold text-text-main uppercase">Chef de ménage *</label>
+              <input type="text" id="field-chief" placeholder="Jean-Pierre Balume" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="space-y-1">
+                <label class="text-[11px] font-bold text-text-main uppercase">Membres au foyer</label>
+                <input type="number" id="field-members" value="4" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold">
+              </div>
+              <div class="space-y-1">
+                <label class="text-[11px] font-bold text-text-main uppercase">Nombre d'enfants</label>
+                <input type="number" id="field-children" value="2" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold">
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (selectedRole === 'commerce') {
+        container.innerHTML = `
+          <h3 class="text-xs font-bold uppercase tracking-wider text-text-muted border-b pb-1.5">Détails Commercial</h3>
+          <div class="space-y-3">
+            <div class="space-y-1">
+              <label class="text-[11px] font-bold text-text-main uppercase">Nom du commerce *</label>
+              <input type="text" id="field-comm-name" placeholder="Kivu Coffee House" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold">
+            </div>
+            <div class="space-y-1">
+              <label class="text-[11px] font-bold text-text-main uppercase">Type d’activité commerciale *</label>
+              <select id="field-comm-type" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold">
+                <option>Restauration / Bar</option>
+                <option>Boutique / Supermarché</option>
+                <option>Hôtellerie / Hébergement</option>
+                <option>Petit Commerce</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[11px] font-bold text-text-main uppercase">Nom du Propriétaire/Gérant *</label>
+              <input type="text" id="field-comm-owner" placeholder="Alice Mushagalusa" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold">
+            </div>
+            <div class="space-y-1">
+              <label class="text-[11px] font-bold text-text-main uppercase">Adresse Email *</label>
+              <input type="email" id="field-comm-email" placeholder="kivucoffee@gmail.com" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold">
+            </div>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <h3 class="text-xs font-bold uppercase tracking-wider text-text-muted border-b pb-1.5">Informations Organisation</h3>
+          <div class="space-y-3">
+            <div class="space-y-1">
+              <label class="text-[11px] font-bold text-text-main uppercase">Nom de l’organisation *</label>
+              <input type="text" id="field-org-name" placeholder="Université de Bukavu" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold">
+            </div>
+            <div class="space-y-1">
+              <label class="text-[11px] font-bold text-text-main uppercase">Secteur d’activité *</label>
+              <select id="field-org-type" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold">
+                <option>École / Université</option>
+                <option>Administration Publique</option>
+                <option>Hôpital / Centre de Santé</option>
+                <option>ONG / Association Locale</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[11px] font-bold text-text-main uppercase">Nom du Représentant *</label>
+              <input type="text" id="field-org-owner" placeholder="Dr. Patient Baraka" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold">
+            </div>
+            <div class="space-y-1">
+              <label class="text-[11px] font-bold text-text-main uppercase">Adresse Email *</label>
+              <input type="email" id="field-org-email" placeholder="contact@univ-bukavu.cd" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold">
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Geolocation Sim
+    let isLocated = false;
+    function triggerFormGeolocate() {
+      const btnText = document.getElementById('gps-btn-text');
+      const badge = document.getElementById('gps-badge');
+      
+      btnText.innerText = "Calcul GPS en cours...";
+      
+      setTimeout(() => {
+        isLocated = true;
+        btnText.innerText = "📍 GPS Capturé (Ibanda, Bukavu)";
+        badge.innerText = "Verifié ✔";
+        badge.className = "text-[9px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold uppercase";
+        showToast("Coordonnées GPS capturées d'office : -2.5026, 28.8662 (Ibanda, Bukavu)");
+      }, 1200);
+    }
+
+    // Form Submit Routing to OTP
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const errBanner = document.getElementById('form-error');
+      const errText = document.getElementById('form-error-text');
+
+      if (!isLocated) {
+        errBanner.classList.remove('hidden');
+        errText.innerText = "La géolocalisation est requise ! Veuillez cliquer sur 'Me géolocaliser'.";
+        return;
+      }
+
+      errBanner.classList.add('hidden');
+
+      // Build profile data object
+      const phoneVal = document.getElementById('reg-phone').value;
+      const communeVal = document.getElementById('reg-commune').value;
+      const quartierVal = document.getElementById('reg-quartier').value;
+      const avenueVal = document.getElementById('reg-avenue').value;
+      const landmarkVal = document.getElementById('reg-landmark').value;
+
+      profileData = {
+        role: selectedRole,
+        phone: "+243 " + phoneVal,
+        commune: communeVal,
+        quartier: quartierVal,
+        avenue: avenueVal,
+        landmark: landmarkVal || 'Non spécifié',
+        isVerified: false,
+        householdId: selectedRole === 'menage' ? "HH-BVK-2026-" + Math.floor(100+Math.random()*900) : "CM-BVK-2026-" + Math.floor(100+Math.random()*900)
+      };
+
+      if (selectedRole === 'menage') {
+        profileData.familyName = document.getElementById('field-family').value;
+        profileData.responsibleName = document.getElementById('field-chief').value;
+      } else if (selectedRole === 'commerce') {
+        profileData.commerceName = document.getElementById('field-comm-name').value;
+        profileData.responsibleName = document.getElementById('field-comm-owner').value;
+        profileData.activityType = document.getElementById('field-comm-type').value;
+        profileData.email = document.getElementById('field-comm-email').value;
+      } else {
+        profileData.companyName = document.getElementById('field-org-name').value;
+        profileData.responsibleName = document.getElementById('field-org-owner').value;
+        profileData.companyType = document.getElementById('field-org-type').value;
+        profileData.email = document.getElementById('field-org-email').value;
+      }
+
+      // Direct validation and transition to dashboard
+      profileData.isVerified = true;
+      localStorage.setItem('ecoTriUserProfile_static', JSON.stringify(profileData));
+      showToast("Compte enregistré avec succès !");
+      showView('dashboard');
+      renderDashboard();
+    }
+
+    // OTP Timer Mechanics
+    function startOtpTimer() {
+      otpTimeLeft = 600;
+      clearInterval(otpTimerInterval);
+      const timerDisplay = document.getElementById('otp-timer');
+      
+      otpTimerInterval = setInterval(() => {
+        if (otpTimeLeft <= 0) {
+          clearInterval(otpTimerInterval);
+          return;
+        }
+        otpTimeLeft--;
+        const mins = Math.floor(otpTimeLeft / 60);
+        const secs = otpTimeLeft % 60;
+        timerDisplay.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+      }, 1000);
+    }
+
+    function autoFillOtp() {
+      document.getElementById('otp-1').value = '4';
+      document.getElementById('otp-2').value = '8';
+      document.getElementById('otp-3').value = '1';
+      document.getElementById('otp-4').value = '9';
+      
+      // Hide simulated sms
+      const sms = document.getElementById('sms-simulator');
+      sms.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => sms.classList.add('hidden'), 300);
+      showToast("Code OTP auto-rempli ! Cliquer sur 'Confirmer'");
+    }
+
+    function shiftOtpFocus(input, nextIdx) {
+      if (input.value && nextIdx > 0) {
+        document.getElementById('otp-' + nextIdx).focus();
+      }
+    }
+
+    function verifyOtpCode() {
+      const code = document.getElementById('otp-1').value + 
+                   document.getElementById('otp-2').value + 
+                   document.getElementById('otp-3').value + 
+                   document.getElementById('otp-4').value;
+      
+      if (code.length === 4) {
+        clearInterval(otpTimerInterval);
+        profileData.isVerified = true;
+        localStorage.setItem('ecoTriUserProfile_static', JSON.stringify(profileData));
+        householdId = profileData.householdId;
+        
+        showToast("Compte vérifié avec succès !");
+        showView('dashboard');
+        switchToTab('accueil');
+      } else {
+        document.getElementById('otp-error').classList.remove('hidden');
+      }
+    }
+
+    function resendOtpCode() {
+      document.getElementById('otp-error').classList.add('hidden');
+      document.getElementById('otp-1').value = '';
+      document.getElementById('otp-2').value = '';
+      document.getElementById('otp-3').value = '';
+      document.getElementById('otp-4').value = '';
+      startOtpTimer();
+      showToast("Un nouveau code a été renvoyé à votre contact.");
+    }
+
+    // Languages Switcher
+    function toggleAppLanguage() {
+      appLanguage = appLanguage === 'fr' ? 'sw' : 'fr';
+      document.getElementById('lang-label').innerText = appLanguage.toUpperCase();
+      showToast(appLanguage === 'fr' ? "Langue changée en Français" : "Lugha imebadilishwa kuwa Kiswahili");
+      renderActiveTab();
+    }
+
+    // Dashboard View Manager & Dynamic Tabs Injections
+    function switchToTab(tabId) {
+      activeTab = tabId;
+      
+      // Highlight bottom nav items
+      const tabs = ['accueil', 'suivi', 'messages', 'profil'];
+      tabs.forEach(t => {
+        const navBtn = document.getElementById('nav-' + t);
+        if (navBtn) {
+          if (t === tabId) {
+            navBtn.className = "flex flex-col items-center justify-center space-y-1.5 py-1.5 flex-1 transition text-emerald-600 relative";
+            const icon = navBtn.querySelector('i');
+            if (icon) icon.className = "w-5 h-5 stroke-[2.5]";
+            navBtn.querySelector('span').className = "text-[10px] tracking-tight font-black";
+          } else {
+            navBtn.className = "flex flex-col items-center justify-center space-y-1.5 py-1.5 flex-1 transition text-slate-400 hover:text-slate-600 relative";
+            const icon = navBtn.querySelector('i');
+            if (icon) icon.className = "w-5 h-5";
+            navBtn.querySelector('span').className = "text-[10px] tracking-tight font-bold";
+          }
+        }
+      });
+
+      // Special active indicator for floating Signaler button
+      const floatingBtn = document.getElementById('nav-signaler');
+      if (tabId === 'signaler') {
+        floatingBtn.className = "w-14 h-14 rounded-full flex items-center justify-center bg-emerald-600 scale-110 text-white shadow-xl transition-all border-4 border-white pointer-events-auto ring-4 ring-emerald-500/15";
+        document.getElementById('lbl-nav-signaler').className = "text-[9px] font-black tracking-wider uppercase text-emerald-600 mt-1";
+      } else {
+        floatingBtn.className = "w-14 h-14 rounded-full flex items-center justify-center bg-slate-900 hover:bg-emerald-600 hover:scale-105 text-white shadow-xl transition-all border-4 border-white pointer-events-auto";
+        document.getElementById('lbl-nav-signaler').className = "text-[9px] font-bold tracking-wider uppercase text-slate-500 mt-1";
+      }
+
+      // Update header info block
+      const badge = document.getElementById('header-user-badge');
+      if (profileData) {
+        const roleName = profileData.role === 'menage' 
+          ? (appLanguage === 'fr' ? 'Ménage' : 'Kaya') 
+          : profileData.role === 'commerce' ? (appLanguage === 'fr' ? 'Commerce' : 'Biashara') : (appLanguage === 'fr' ? 'Entreprise' : 'Kampuni');
+        badge.innerText = roleName + " • " + (profileData.familyName || profileData.commerceName || profileData.companyName || 'Citoyen');
+      }
+
+      renderActiveTab();
+      lucide.createIcons();
+    }
+
+    // Dynamic Active Tab Render Engine
+    function renderActiveTab() {
+      const outlet = document.getElementById('dashboard-content');
+      const text = trans[appLanguage];
+
+      if (activeTab === 'accueil') {
+        outlet.innerHTML = `
+          <div class="space-y-4">
+            <!-- Greeting hero header card -->
+            <div class="bg-gradient-to-br from-eco-dark to-slate-900 text-white p-5 rounded-3xl relative overflow-hidden shadow-lg">
+              <div class="absolute right-[-10px] bottom-[-15px] text-emerald-800 opacity-20 pointer-events-none">
+                <i data-lucide="leaf" class="w-40 h-40"></i>
+              </div>
+              <div class="relative z-10 space-y-2">
+                <span class="text-[10px] font-black uppercase tracking-widest text-emerald-400 font-mono">${text.pretAgir}</span>
+                <h3 class="text-xl font-black font-sans leading-none">${text.welcome}, ${profileData ? (profileData.responsibleName || 'Citoyen') : 'Citoyen'} !</h3>
+                <p class="text-[11px] text-slate-300 leading-relaxed font-medium pt-1">${text.homeDesc}</p>
+              </div>
+            </div>
+
+            <!-- Stats dashboard grid -->
+            <div class="grid grid-cols-3 gap-3">
+              <div class="bg-white p-3 rounded-2xl border border-slate-200/60 text-center shadow-xs">
+                <span class="text-[10px] text-text-muted font-bold block uppercase tracking-wide leading-none">${text.pointsBalance}</span>
+                <span class="text-lg font-black text-emerald-600 block mt-1">${citizenPoints} pts</span>
+              </div>
+              <div class="bg-white p-3 rounded-2xl border border-slate-200/60 text-center shadow-xs">
+                <span class="text-[10px] text-text-muted font-bold block uppercase tracking-wide leading-none">${text.savedWeightLbl}</span>
+                <span class="text-lg font-black text-slate-800 block mt-1">${savedWeight} kg</span>
+              </div>
+              <div class="bg-white p-3 rounded-2xl border border-slate-200/60 text-center shadow-xs">
+                <span class="text-[10px] text-text-muted font-bold block uppercase tracking-wide leading-none">${text.reportsCountLbl}</span>
+                <span class="text-lg font-black text-slate-800 block mt-1">${reportsCount}</span>
+              </div>
+            </div>
+
+            <!-- Level progress bar -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/60 shadow-xs space-y-2">
+              <div class="flex justify-between items-center text-xs">
+                <span class="font-bold text-text-main">${text.weeklyGoal}</span>
+                <span class="text-emerald-600 font-black">Lvl 4 (Éco-Citoyen)</span>
+              </div>
+              <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                <div class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 75%"></div>
+              </div>
+              <p class="text-[10px] text-text-muted font-medium">${text.weeklyGoalDesc}</p>
+            </div>
+
+            <!-- Shortcut Quick Actions -->
+            <div class="space-y-3">
+              <button onclick="switchToTab('signaler')" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white p-3.5 rounded-2xl font-black text-xs flex items-center justify-between shadow-md active:scale-98 transition">
+                <span>${text.reportShortcut}</span>
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+
+              <button onclick="switchToTab('boutique')" class="w-full bg-slate-900 hover:bg-slate-950 text-white p-3.5 rounded-2xl font-black text-xs flex items-center justify-between shadow-md active:scale-98 transition">
+                <span>${text.shopBtn}</span>
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      } 
+      
+      else if (activeTab === 'signaler') {
+        outlet.innerHTML = `
+          <div class="space-y-4">
+            <div class="text-center pb-2">
+              <h3 class="text-lg font-black text-eco-dark tracking-tight">Signaler des Déchets</h3>
+              <p class="text-text-muted text-xs">Signalez un tas sauvage ou des caniveaux obstrués à Bukavu pour action immédiate.</p>
+            </div>
+
+            <!-- Tabs: Maison vs Route -->
+            <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
+              <button onclick="toggleReportingSubtab('maison')" id="subtab-maison" class="py-2 text-xs font-black rounded-lg transition bg-white text-emerald-700 shadow-xs">🏡 MA RÉSIDENCE</button>
+              <button onclick="toggleReportingSubtab('route')" id="subtab-route" class="py-2 text-xs font-bold rounded-lg transition text-slate-500">🛣️ ESPACE PUBLIC</button>
+            </div>
+
+            <!-- Form Card -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/60 shadow-xs space-y-4" id="reporting-form-container">
+              <!-- Rendered by toggleReportingSubtab -->
+            </div>
+          </div>
+        `;
+        toggleReportingSubtab('maison');
+      } 
+      
+      else if (activeTab === 'suivi') {
+        outlet.innerHTML = `
+          <div class="space-y-4">
+            <!-- Simulated GPS Interactive Live Map Map -->
+            <div class="bg-slate-900 rounded-3xl p-4 text-white relative overflow-hidden h-44 shadow-lg border border-slate-800 flex flex-col justify-between">
+              
+              <!-- Simulated Radar Pulse and background lines -->
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-emerald-950/20 via-slate-900 to-slate-950 -z-10"></div>
+              
+              <!-- Road simulation grid lines -->
+              <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 16px 16px;"></div>
+
+              <div class="flex justify-between items-center z-10">
+                <span class="text-[10px] bg-emerald-500/20 text-emerald-400 font-bold px-2.5 py-1 rounded-full border border-emerald-500/30 uppercase tracking-widest font-mono">Suivi GPS En direct</span>
+                <span class="text-[9px] text-slate-400 font-semibold font-mono">ID Camion: TRUCK-BVK-1</span>
+              </div>
+
+              <!-- Animated moving truck along a vector track -->
+              <div class="relative w-full h-8 flex items-center shrink-0">
+                <div class="absolute left-[30%] -translate-y-1/2 flex flex-col items-center pointer-events-none transition-all duration-300">
+                  <span class="text-[9px] bg-emerald-500 text-white px-2 py-0.5 rounded-md font-bold mb-1 shadow-md whitespace-nowrap animate-bounce">EcoCollect (À 5 min)</span>
+                  <div class="w-8 h-8 bg-emerald-600 rounded-full flex items-center justify-center border-2 border-white shadow-xl">
+                    <i data-lucide="truck" class="w-4.5 h-4.5 text-white"></i>
+                  </div>
+                </div>
+                <!-- Path Line -->
+                <div class="w-full bg-slate-700 h-1 rounded-full overflow-hidden">
+                  <div class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 35%"></div>
+                </div>
+              </div>
+
+              <div class="z-10 text-[11px] text-slate-300 bg-slate-950/60 p-2.5 rounded-xl flex items-center justify-between">
+                <span>📍 Avenue Patrice Emery Lumumba, Ibanda</span>
+                <span class="text-emerald-400 font-bold">Vitesse: 15 km/h</span>
+              </div>
+            </div>
+
+            <!-- Certified Partner bio -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/60 shadow-xs space-y-3">
+              <div class="flex justify-between items-center border-b pb-2">
+                <h4 class="font-bold text-xs text-eco-dark uppercase tracking-wider">${text.truckPartner}</h4>
+                <span class="text-[9px] bg-emerald-500 text-white px-2 py-0.5 rounded-full font-bold uppercase">Agréé</span>
+              </div>
+              <p class="text-[11px] text-text-muted leading-relaxed">${text.ecoCollectBio}</p>
+              
+              <div class="bg-emerald-50/50 border border-emerald-100 p-3 rounded-xl flex items-center justify-between">
+                <div>
+                  <span class="text-[9px] font-bold text-text-muted uppercase block">Brigadier assigné</span>
+                  <span class="text-xs font-black text-eco-dark">Claude Bisimwa (Bukavu Centre)</span>
+                </div>
+                <a href="tel:+243994567890" class="p-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-md transition duration-200">
+                  <i data-lucide="phone-call" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Weekly Schedule -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/60 shadow-xs space-y-3">
+              <h4 class="font-bold text-xs text-text-main uppercase tracking-wider border-b pb-2">${text.truckSchedule}</h4>
+              <div class="space-y-2">
+                <div class="flex justify-between items-center text-xs p-1.5 hover:bg-slate-50 rounded-lg">
+                  <span class="font-bold">📅 Lundi (Jumatatu)</span>
+                  <span class="text-emerald-600 font-bold">7:30 - 12:00</span>
+                </div>
+                <div class="flex justify-between items-center text-xs p-1.5 hover:bg-slate-50 rounded-lg">
+                  <span class="font-bold">📅 Mercredi (Jumatano)</span>
+                  <span class="text-emerald-600 font-bold">13:00 - 17:00</span>
+                </div>
+                <div class="flex justify-between items-center text-xs p-1.5 hover:bg-slate-50 rounded-lg">
+                  <span class="font-bold">🧹 Samedi (Jumamosi) - Salongo</span>
+                  <span class="text-amber-600 font-bold">7:30 - 10:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } 
+      
+      else if (activeTab === 'messages') {
+        outlet.innerHTML = `
+          <div class="space-y-4 flex flex-col h-[calc(100vh-140px)]">
+            <div class="text-center">
+              <h3 class="text-lg font-black text-eco-dark tracking-tight">${text.notifTitle}</h3>
+              <p class="text-text-muted text-xs">${text.notifDesc}</p>
+            </div>
+
+            <!-- Chat message logs -->
+            <div id="chat-scroller" class="flex-1 bg-white border border-slate-200/60 rounded-2xl p-4 overflow-y-auto space-y-3.5 shadow-inner">
+              ${chatMessages.map(m => `
+                <div class="flex flex-col ${m.sender === 'user' ? 'items-end' : 'items-start'}">
+                  <span class="text-[9px] font-bold text-slate-400 block mb-0.5">${m.sender === 'user' ? 'Vous' : m.senderName} • ${m.time}</span>
+                  <div class="p-3 rounded-2xl max-w-[85%] text-xs ${m.sender === 'user' ? 'bg-emerald-600 text-white rounded-tr-none' : 'bg-slate-100 text-text-main rounded-tl-none'}">
+                    <p class="leading-relaxed">${m.text}</p>
+                  </div>
+                </div>
+              `).join('')}
+              <div id="chat-typing-indicator" class="hidden flex items-center space-x-1.5 text-[10px] text-text-muted font-bold pl-1 animate-pulse">
+                <i data-lucide="loader-2" class="w-3 h-3 animate-spin text-emerald-500"></i>
+                <span>EcoCollect saisit sa réponse...</span>
+              </div>
+            </div>
+
+            <!-- Suggestions Tags -->
+            <div class="flex space-x-2 overflow-x-auto pb-1 shrink-0">
+              <button onclick="sendSuggestedChat('Salongo')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-full border border-emerald-100 text-[10px] font-bold whitespace-nowrap shrink-0 transition">🧹 Infos Salongo</button>
+              <button onclick="sendSuggestedChat('Poubelle')" class="bg-amber-50 hover:bg-amber-100 text-amber-800 px-3 py-1.5 rounded-full border border-amber-100 text-[10px] font-bold whitespace-nowrap shrink-0 transition">🚛 Plainte Ramassage</button>
+              <button onclick="sendSuggestedChat('Merci')" class="bg-blue-50 hover:bg-blue-100 text-blue-800 px-3 py-1.5 rounded-full border border-blue-100 text-[10px] font-bold whitespace-nowrap shrink-0 transition">❤️ Dire merci</button>
+            </div>
+
+            <!-- Input Bar -->
+            <form onsubmit="handleSendCustomChat(event)" class="flex space-x-2 shrink-0">
+              <input type="text" id="chat-custom-input" placeholder="${text.placeholderChat}" class="flex-1 bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500/20">
+              <button type="submit" class="p-3 bg-eco-dark hover:bg-emerald-800 text-white rounded-xl shadow-md transition shrink-0 active:scale-95">
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+        `;
+        // Scroll to bottom of chat
+        const chatBox = document.getElementById('chat-scroller');
+        chatBox.scrollTop = chatBox.scrollHeight;
+      } 
+      
+      else if (activeTab === 'profil') {
+        outlet.innerHTML = `
+          <div class="space-y-4">
+            
+            <!-- EXQUISITE CITIZEN ID CARD -->
+            <div class="bg-gradient-to-br from-emerald-950 via-eco-dark to-emerald-900 text-white rounded-3xl p-5 shadow-xl relative overflow-hidden border border-emerald-800">
+              <!-- Grid background -->
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-emerald-800/10 via-emerald-950/20 to-slate-950 pointer-events-none"></div>
+              
+              <div class="relative z-10 flex flex-col justify-between h-44">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h3 class="text-xs font-black tracking-widest uppercase text-emerald-400 font-mono">${text.carteID}</h3>
+                    <span class="text-[9px] font-bold text-emerald-300 block">Bukavu Commune Verte</span>
+                  </div>
+                  <span class="text-[10px] font-black bg-emerald-600 text-white px-2.5 py-1 rounded-full border border-emerald-500/30 uppercase tracking-wider">${text.citoyenVerifie}</span>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="text-xs font-bold font-sans">${profileData ? (profileData.responsibleName || 'Citoyen Engagé') : 'Citoyen'}</div>
+                  <div class="grid grid-cols-2 gap-2 text-[10px] font-medium text-slate-300">
+                    <div>
+                      <span class="text-[8px] font-bold uppercase tracking-wider block text-slate-400">${text.idLabel}</span>
+                      <span class="font-mono">${householdId}</span>
+                    </div>
+                    <div>
+                      <span class="text-[8px] font-bold uppercase tracking-wider block text-slate-400">${text.placeLabel}</span>
+                      <span>${profileData ? profileData.commune : 'Ibanda'}</span>
+                    </div>
+                    <div class="col-span-2">
+                      <span class="text-[8px] font-bold uppercase tracking-wider block text-slate-400">${text.addressLabel}</span>
+                      <span class="truncate block">${profileData ? (profileData.quartier + ", " + profileData.avenue) : 'Nyalukemba, Avenue Lumumba'}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Profile Tabs (Historique vs Infos) -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/60 shadow-xs space-y-4">
+              <div class="flex space-x-3 border-b pb-2">
+                <button onclick="toggleProfileSubtab('history')" id="prof-sub-history" class="text-xs font-black text-emerald-600 border-b-2 border-emerald-500 pb-1.5">${text.monHistorique}</button>
+                <button onclick="toggleProfileSubtab('infos')" id="prof-sub-infos" class="text-xs font-bold text-text-muted pb-1.5">${text.mesInformations}</button>
+              </div>
+
+              <!-- Sub-tab content outlet -->
+              <div id="profile-subtab-outlet" class="space-y-3">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+
+            <!-- Accomplishment Badges -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/60 shadow-xs space-y-3">
+              <h4 class="font-bold text-xs text-text-main uppercase tracking-wider">Mes Badges</h4>
+              <div class="flex space-x-3 overflow-x-auto pb-1">
+                <div class="bg-emerald-50 border border-emerald-100 p-2.5 rounded-2xl text-center shrink-0 w-20 flex flex-col items-center">
+                  <div class="w-10 h-10 bg-emerald-600 rounded-full flex items-center justify-center text-white mb-1 shadow-sm"><i data-lucide="sparkles" class="w-5 h-5 text-yellow-300"></i></div>
+                  <span class="text-[8px] font-black text-eco-dark block leading-none">Pionnier</span>
+                </div>
+                <div class="bg-amber-50 border border-amber-100 p-2.5 rounded-2xl text-center shrink-0 w-20 flex flex-col items-center">
+                  <div class="w-10 h-10 bg-amber-600 rounded-full flex items-center justify-center text-white mb-1 shadow-sm"><i data-lucide="shield" class="w-5 h-5 text-amber-200"></i></div>
+                  <span class="text-[8px] font-black text-amber-800 block leading-none">Protecteur</span>
+                </div>
+                <div class="bg-blue-50 border border-blue-100 p-2.5 rounded-2xl text-center shrink-0 w-20 flex flex-col items-center">
+                  <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white mb-1 shadow-sm"><i data-lucide="award" class="w-5 h-5 text-blue-200"></i></div>
+                  <span class="text-[8px] font-black text-blue-800 block leading-none">Propre</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        toggleProfileSubtab('history');
+      } 
+      
+      else if (activeTab === 'boutique') {
+        outlet.innerHTML = `
+          <div class="space-y-4">
+            <!-- Header bar with back action to home -->
+            <div class="flex items-center justify-between border-b pb-2">
+              <button onclick="switchToTab('accueil')" class="p-1.5 hover:bg-slate-100 rounded-full text-slate-700 flex items-center text-xs font-bold transition">
+                <i data-lucide="arrow-left" class="w-4 h-4 mr-1"></i> Retour
+              </button>
+              <h3 class="text-sm font-black text-eco-dark uppercase tracking-wider">Boutique de Récompenses</h3>
+              <div class="text-right">
+                <span class="text-[9px] text-text-muted font-bold block uppercase leading-none">Solde</span>
+                <span class="text-xs font-black text-emerald-600">${citizenPoints} pts</span>
+              </div>
+            </div>
+
+            <!-- Products lists grid -->
+            <div class="grid grid-cols-2 gap-3">
+              ${ecoProducts.map(p => `
+                <div class="bg-white border border-slate-200/60 rounded-2xl overflow-hidden shadow-xs flex flex-col justify-between">
+                  <div class="h-24 w-full bg-slate-150 overflow-hidden relative">
+                    <img src="${p.img}" alt="" class="w-full h-full object-cover">
+                    <span class="absolute top-2 right-2 text-[9px] font-black bg-slate-900 text-white px-2 py-0.5 rounded-full">${p.price} pts</span>
+                  </div>
+                  <div class="p-3 space-y-1.5 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h4 class="font-bold text-xs text-text-main leading-tight">${appLanguage === 'fr' ? p.nameFr : p.nameSw}</h4>
+                      <p class="text-[10px] text-text-muted line-clamp-2 leading-snug mt-1">${appLanguage === 'fr' ? p.descFr : p.descSw}</p>
+                    </div>
+                    
+                    <button onclick="buyProduct('${p.id}', ${p.price})" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-1.5 rounded-lg text-[10px] font-black mt-2 transition">
+                      Échanger
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Toggle Signaler Subtabs (Maison vs Route)
+    function toggleReportingSubtab(sub) {
+      const formContainer = document.getElementById('reporting-form-container');
+      const btnMaison = document.getElementById('subtab-maison');
+      const btnRoute = document.getElementById('subtab-route');
+
+      if (sub === 'maison') {
+        btnMaison.className = "py-2 text-xs font-black rounded-lg transition bg-white text-emerald-700 shadow-xs";
+        btnRoute.className = "py-2 text-xs font-bold rounded-lg transition text-slate-500";
+        
+        formContainer.innerHTML = `
+          <div class="space-y-3.5">
+            <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-widest font-mono">Simuler l'Uzoaji</span>
+            <div class="space-y-1">
+              <label class="text-[11px] font-bold text-text-main uppercase">Quel est le problème ?</label>
+              <select id="res-type" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500/20">
+                <option value="Poubelles pleines">🗑️ Poubelles pleines</option>
+                <option value="Camion non passé">🚛 Conteneur de l'immeuble déborde</option>
+                <option value="Demande ramassage urgent">⚡ Demande de ramassage d'urgence</option>
+              </select>
+            </div>
+
+            <!-- Simulated Camera widget -->
+            <div class="space-y-1">
+              <label class="text-[11px] font-bold text-text-main uppercase">Ajouter une photo</label>
+              <div id="photo-upload-box" class="border border-dashed border-slate-300 rounded-2xl p-4 text-center hover:bg-slate-50 transition cursor-pointer" onclick="simulatePhotoUpload()">
+                <div id="photo-upload-empty" class="space-y-1.5">
+                  <i data-lucide="camera" class="w-6 h-6 text-slate-400 mx-auto"></i>
+                  <span class="text-[11px] font-bold text-slate-700 block">Prendre / Choisir une photo</span>
+                  <span class="text-[9px] text-slate-400 block">Sachets, bouteilles, conteneurs pleins</span>
+                </div>
+                <div id="photo-upload-filled" class="hidden space-y-2">
+                  <img id="photo-preview" src="" alt="Aperçu" class="max-h-24 mx-auto rounded-xl border object-cover">
+                  <button type="button" onclick="removePhotoUpload(event)" class="text-[10px] font-bold text-red-600 hover:underline">Retirer la photo</button>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="submitResidenceReport()" class="w-full bg-eco-dark hover:bg-emerald-700 text-white py-3 rounded-xl font-black text-xs flex items-center justify-center space-x-2 shadow-md transition">
+              <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+              <span>Envoyer l'alerte à EcoCollect</span>
+            </button>
+          </div>
+        `;
+      } else {
+        btnMaison.className = "py-2 text-xs font-bold rounded-lg transition text-slate-500";
+        btnRoute.className = "py-2 text-xs font-black rounded-lg transition bg-white text-emerald-700 shadow-xs";
+
+        formContainer.innerHTML = `
+          <div class="space-y-3.5">
+            <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-widest font-mono">Dépôt sauvage en ville</span>
+            
+            <div class="space-y-1.5">
+              <label class="text-[11px] font-bold text-text-main uppercase">Volume estimé des déchets</label>
+              <div class="grid grid-cols-4 gap-2">
+                <button onclick="selectDechetVolume('Sac')" class="vol-btn bg-emerald-50 border border-emerald-500 text-emerald-800 p-2 text-center rounded-xl text-[10px] font-black transition">Sac</button>
+                <button onclick="selectDechetVolume('Brouette')" class="vol-btn bg-white border border-slate-200 text-slate-600 p-2 text-center rounded-xl text-[10px] font-bold transition">Brouette</button>
+                <button onclick="selectDechetVolume('Camionnette')" class="vol-btn bg-white border border-slate-200 text-slate-600 p-2 text-center rounded-xl text-[10px] font-bold transition">Camionnette</button>
+                <button onclick="selectDechetVolume('Camion')" class="vol-btn bg-white border border-slate-200 text-slate-600 p-2 text-center rounded-xl text-[10px] font-bold transition">Grand Camion</button>
+              </div>
+              <p class="text-[9px] text-amber-600 font-bold" id="swahili-volume-helper">Swa: Mfuko wa takataka ndogo</p>
+            </div>
+
+            <div class="space-y-1">
+              <label class="text-[11px] font-bold text-text-main uppercase">Détails de l'emplacement & Obstruction *</label>
+              <textarea id="route-desc" rows="2" placeholder="Ex: Décharge sauvage bloquant le caniveau près du rond-point..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500/20"></textarea>
+            </div>
+
+            <button onclick="submitPublicReport()" class="w-full bg-eco-dark hover:bg-emerald-700 text-white py-3 rounded-xl font-black text-xs flex items-center justify-center space-x-2 shadow-md transition">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Transmettre le rapport civique</span>
+            </button>
+          </div>
+        `;
+      }
+      lucide.createIcons();
+    }
+
+    // Photo uploads simulations
+    function simulatePhotoUpload() {
+      if (reportPhotoUploaded) return; // already done or clicked remove
+      reportPhotoUploaded = "https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?auto=format&fit=crop&q=80&w=300";
+      document.getElementById('photo-upload-empty').classList.add('hidden');
+      document.getElementById('photo-upload-filled').classList.remove('hidden');
+      document.getElementById('photo-preview').src = reportPhotoUploaded;
+      showToast("📷 Photo de poubelle ajoutée avec succès !");
+    }
+
+    function removePhotoUpload(e) {
+      e.stopPropagation();
+      reportPhotoUploaded = null;
+      document.getElementById('photo-upload-filled').classList.add('hidden');
+      document.getElementById('photo-upload-empty').classList.remove('hidden');
+      showToast("📷 Photo retirée.");
+    }
+
+    let selectedVolume = 'Sac';
+    function selectDechetVolume(vol) {
+      selectedVolume = vol;
+      document.querySelectorAll('.vol-btn').forEach(btn => {
+        btn.className = "vol-btn bg-white border border-slate-200 text-slate-600 p-2 text-center rounded-xl text-[10px] font-bold transition";
+      });
+      event.target.className = "vol-btn bg-emerald-50 border border-emerald-500 text-emerald-800 p-2 text-center rounded-xl text-[10px] font-black transition";
+      
+      const helper = document.getElementById('swahili-volume-helper');
+      if (vol === 'Sac') helper.innerText = "Swa: Mfuko wa takataka ndogo";
+      else if (vol === 'Brouette') helper.innerText = "Swa: Mkokoteni ya mkono (Sukuma-ndume)";
+      else if (vol === 'Camionnette') helper.innerText = "Swa: Motokari ndogo aina ya Fuso/Camionnette";
+      else helper.innerText = "Swa: Gari kubwa la takataka (Camion nene)";
+    }
+
+    function submitResidenceReport() {
+      const type = document.getElementById('res-type').value;
+      reportsCount++;
+      citizenPoints += 15;
+      
+      reportHistory.unshift({
+        id: 'r_new_' + Math.random(),
+        type: 'report',
+        title: type,
+        details: profileData ? profileData.avenue : 'Ibanda, Bukavu',
+        date: 'À l’instant',
+        status: 'en_attente'
+      });
+
+      showToast("🚀 Alerte transmise à EcoCollect ! +15 pts gagnés.");
+      switchToTab('accueil');
+    }
+
+    function submitPublicReport() {
+      const desc = document.getElementById('route-desc').value;
+      if (!desc.trim()) {
+        showToast("⚠️ Veuillez rédiger une courte description de l'emplacement.");
+        return;
+      }
+      reportsCount++;
+      citizenPoints += 25;
+
+      reportHistory.unshift({
+        id: 'r_new_' + Math.random(),
+        type: 'report',
+        title: 'Décharge sauvage (' + selectedVolume + ')',
+        details: desc,
+        date: 'À l’instant',
+        status: 'en_attente'
+      });
+
+      showToast("🚀 Rapport civique envoyé avec succès ! +25 pts.");
+      switchToTab('accueil');
+    }
+
+    // Chatbot emulations
+    function sendSuggestedChat(option) {
+      let userText = "";
+      let replyText = "";
+      
+      if (option === 'Salongo') {
+        userText = "Quel est le programme du Salongo communautaire de ce samedi ?";
+        replyText = "Bien sûr ! Le Salongo de ce samedi commencera à 7h30 devant le bureau du quartier de votre commune. Des sacs poubelles et des râteaux seront distribués aux volontaires civiques. Venez nombreux ! 💪🧹";
+      } else if (option === 'Poubelle') {
+        userText = "Mes bacs de tri n'ont pas été ramassés aujourd'hui ! Que faire ?";
+        replyText = "Nous nous excusons pour ce retard de ramassage. Veuillez introduire un signalement 'Poubelles pleines' dans l'onglet 'Signaler' de votre application, nos équipes seront notifiées d'office de repasser dans votre avenue.";
+      } else {
+        userText = "Merci à toute l'équipe pour l'organisation de l'application !";
+        replyText = "Avec un immense plaisir ! C'est grâce à des citoyens engagés et éco-responsables comme vous que Bukavu restera propre et respirable. Continuez ainsi ! 🌱💚";
+      }
+
+      chatMessages.push({
+        id: 'user_' + Math.random(),
+        sender: 'user',
+        senderName: 'Vous',
+        text: userText,
+        time: getSimulatedTime()
+      });
+
+      renderActiveTab();
+
+      // Show typing indicator
+      const typing = document.getElementById('chat-typing-indicator');
+      typing.classList.remove('hidden');
+
+      setTimeout(() => {
+        typing.classList.add('hidden');
+        chatMessages.push({
+          id: 'support_' + Math.random(),
+          sender: 'support',
+          senderName: 'EcoCollect Support',
+          text: replyText,
+          time: getSimulatedTime()
+        });
+        renderActiveTab();
+      }, 1800);
+    }
+
+    function handleSendCustomChat(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-custom-input');
+      const text = input.value;
+      if (!text.trim()) return;
+
+      chatMessages.push({
+        id: 'user_' + Math.random(),
+        sender: 'user',
+        senderName: 'Vous',
+        text: text,
+        time: getSimulatedTime()
+      });
+
+      input.value = "";
+      renderActiveTab();
+
+      const typing = document.getElementById('chat-typing-indicator');
+      typing.classList.remove('hidden');
+
+      setTimeout(() => {
+        typing.classList.add('hidden');
+        chatMessages.push({
+          id: 'support_' + Math.random(),
+          sender: 'support',
+          senderName: 'EcoCollect Support',
+          text: "Nous avons bien reçu votre message personnalisé ! Nos superviseurs d’EcoCollect Bukavu examinent votre requête.",
+          time: getSimulatedTime()
+        });
+        renderActiveTab();
+      }, 1500);
+    }
+
+    function getSimulatedTime() {
+      const now = new Date();
+      return `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+    }
+
+    // Toggle Profile Subtabs
+    function toggleProfileSubtab(sub) {
+      const outlet = document.getElementById('profile-subtab-outlet');
+      const tabHistory = document.getElementById('prof-sub-history');
+      const tabInfos = document.getElementById('prof-sub-infos');
+
+      if (sub === 'history') {
+        tabHistory.className = "text-xs font-black text-emerald-600 border-b-2 border-emerald-500 pb-1.5";
+        tabInfos.className = "text-xs font-bold text-text-muted pb-1.5";
+
+        outlet.innerHTML = reportHistory.map(h => `
+          <div class="bg-slate-50 border border-slate-200/50 p-3 rounded-xl flex items-start justify-between">
+            <div class="space-y-1">
+              <span class="text-[9px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full font-bold uppercase">${h.date}</span>
+              <h5 class="font-bold text-xs text-text-main">${h.title}</h5>
+              <p class="text-[10px] text-text-muted leading-tight">${h.details}</p>
+            </div>
+            <span class="text-[9px] px-2 py-0.5 rounded-full font-black uppercase ${
+              h.status === 'resolu' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800 animate-pulse'
+            }">${h.status === 'resolu' ? 'Résolu' : 'En cours'}</span>
+          </div>
+        `).join('');
+      } else {
+        tabHistory.className = "text-xs font-bold text-text-muted pb-1.5";
+        tabInfos.className = "text-xs font-black text-emerald-600 border-b-2 border-emerald-500 pb-1.5";
+
+        const text = trans[appLanguage];
+        outlet.innerHTML = `
+          <div class="space-y-2.5 text-xs">
+            <div class="flex justify-between items-center border-b pb-1">
+              <span class="font-bold text-text-muted">${text.idLabel}</span>
+              <span class="font-mono font-black text-eco-dark">${householdId}</span>
+            </div>
+            <div class="flex justify-between items-center border-b pb-1">
+              <span class="font-bold text-text-muted">Téléphone :</span>
+              <span class="font-black">${profileData ? profileData.phone : '+243 000 000 000'}</span>
+            </div>
+            <div class="flex justify-between items-center border-b pb-1">
+              <span class="font-bold text-text-muted">${text.placeLabel}</span>
+              <span class="font-black">${profileData ? profileData.commune : 'Ibanda'}</span>
+            </div>
+            <div class="flex justify-between items-center border-b pb-1">
+              <span class="font-bold text-text-muted">Quartier :</span>
+              <span class="font-black">${profileData ? profileData.quartier : 'Nyalukemba'}</span>
+            </div>
+            <div class="flex justify-between items-center border-b pb-1">
+              <span class="font-bold text-text-muted">${text.addressLabel}</span>
+              <span class="font-black text-right truncate max-w-[200px] block">${profileData ? profileData.avenue : 'Avenue Lumumba'}</span>
+            </div>
+            <div class="flex justify-between items-center border-b pb-1">
+              <span class="font-bold text-text-muted">${text.repereLabel}</span>
+              <span class="font-black">${profileData ? profileData.landmark : 'Non spécifié'}</span>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Buy/Exchange Products in Boutique
+    function buyProduct(prodId, price) {
+      if (citizenPoints < price) {
+        showToast("❌ Solde insuffisant ! Continuez vos rapports civiques pour cumuler des points.");
+        return;
+      }
+
+      citizenPoints -= price;
+      showToast("🎉 Succès ! Bon d'échange généré. Présentez le code d'échange '" + Math.floor(100000 + Math.random()*900000) + "' chez le fournisseur agréé.");
+      switchToTab('accueil');
+    }
+
+    // Logout
+    function handleLogout() {
+      localStorage.removeItem('ecoTriUserProfile_static');
+      profileData = null;
+      isLocated = false;
+      selectedRole = '';
+      showView('onboarding');
+      showToast("Déconnexion réussie.");
+    }
+  </script>
+</body>
+</html>

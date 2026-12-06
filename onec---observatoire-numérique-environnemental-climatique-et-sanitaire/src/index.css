@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+/* Full Dark Theme Styles */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #0b0f17 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Card surfaces */
+html.dark .bg-white {
+  background-color: #151b28 !important;
+  border-color: #273346 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Secondary surfaces */
+html.dark .bg-slate-50 {
+  background-color: #0f1420 !important;
+  border-color: #222c3c !important;
+}
+
+html.dark .bg-slate-100 {
+  background-color: #1e2638 !important;
+  color: #e2e8f0 !important;
+}
+
+html.dark .bg-slate-200 {
+  background-color: #2a354c !important;
+  color: #f8fafc !important;
+}
+
+/* Dark mode text colors */
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #f8fafc !important;
+}
+
+html.dark .text-slate-700 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-slate-600 {
+  color: #94a3b8 !important;
+}
+
+html.dark .text-slate-500 {
+  color: #7d8da4 !important;
+}
+
+/* Borders and dividers */
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-200\/90,
+html.dark .border-slate-200\/80,
+html.dark .border-slate-300 {
+  border-color: #253043 !important;
+}
+
+html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #253043 !important;
+}
+
+/* Inputs, textareas, selects */
+html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark select,
+html.dark textarea {
+  background-color: #101622 !important;
+  border-color: #2e3c52 !important;
+  color: #f8fafc !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #5d6f88 !important;
+}
+
+/* Tables in dark mode */
+html.dark th {
+  background-color: #131a27 !important;
+  color: #94a3b8 !important;
+  border-color: #253043 !important;
+}
+
+html.dark td {
+  border-color: #253043 !important;
+}
+
+html.dark tr:hover td {
+  background-color: #1a2233 !important;
+}
+
+/* Modals backdrop & dialogs */
+html.dark .backdrop-blur-xs {
+  backdrop-filter: blur(8px);
+}

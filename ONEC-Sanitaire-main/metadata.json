@@ -1,0 +1,11 @@
+{
+  "name": "Remix EcoTri Sanitaire App",
+  "description": "Entreprise Communautaire de Surveillance Sanitaire : plateforme de veille environnementale, investigations terrain (caniveaux, décharges, ménages, Lac Kivu) et prévention sanitaire à Bukavu.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

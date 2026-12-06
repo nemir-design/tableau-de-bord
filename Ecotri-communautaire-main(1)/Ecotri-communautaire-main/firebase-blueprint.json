@@ -1,0 +1,94 @@
+{
+  "entities": {
+    "DispatchTicket": {
+      "title": "Dispatch Ticket",
+      "description": "Ticket de signalement citoyen ou demande de collecte pour le tableau de bord Observatoire de Surveillance",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Titre du signalement"
+        },
+        "type": {
+          "type": "string",
+          "description": "Type de déchet ou réclamation"
+        },
+        "category": {
+          "type": "string",
+          "description": "Catégorie (espace_public, residence_urgence, non_passage, inscription)"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description détaillée"
+        },
+        "status": {
+          "type": "string",
+          "description": "Statut du ticket (NOUVEAU, EN_ATTENTE, ASSIGNE, EN_COURS, RESOLU)"
+        },
+        "priority": {
+          "type": "string",
+          "description": "Niveau d'urgence (URGENT, HAUTE, NORMALE)"
+        },
+        "commune": {
+          "type": "string",
+          "description": "Commune de Bukavu (Ibanda, Kadutu, Bagira)"
+        },
+        "quartier": {
+          "type": "string",
+          "description": "Nom du quartier"
+        },
+        "address": {
+          "type": "string",
+          "description": "Avenue et numéro"
+        },
+        "landmark": {
+          "type": "string",
+          "description": "Point de repère visible"
+        },
+        "lat": {
+          "type": "number",
+          "description": "Latitude GPS"
+        },
+        "lng": {
+          "type": "number",
+          "description": "Longitude GPS"
+        },
+        "photo": {
+          "type": "string",
+          "description": "Image ou photo jointe"
+        },
+        "reporterName": {
+          "type": "string",
+          "description": "Nom du citoyen ou de l'entité"
+        },
+        "reporterPhone": {
+          "type": "string",
+          "description": "Téléphone de contact"
+        },
+        "householdId": {
+          "type": "string",
+          "description": "Identifiant unique du ménage"
+        },
+        "role": {
+          "type": "string",
+          "description": "Rôle (menage, commerce, organisation)"
+        },
+        "source": {
+          "type": "string",
+          "description": "Source du signalement (EcoTri Bukavu App)"
+        },
+        "created_at_iso": {
+          "type": "string",
+          "description": "Horodatage ISO de création"
+        }
+      },
+      "required": ["title", "description", "category", "status"]
+    }
+  },
+  "firestore": {
+    "/dispatch_tickets/{ticketId}": {
+      "schema": "DispatchTicket",
+      "description": "Collection de répartition des tickets de signalement pour le tableau de bord de surveillance"
+    }
+  }
+}
